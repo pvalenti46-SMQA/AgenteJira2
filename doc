@@ -1,0 +1,57 @@
+# História de Usuário: Agente Autônomo de Governança e Métricas Ágeis
+
+**Título:** Automatização do Health Check Semanal e Análise de Fluxo via Agente Jira
+**Épico Relacionado:** Automação de Gestão e Métricas
+**Prioridade:** Alta
+**Pontuação (Estimada):** 13 Story Points
+
+---
+
+## 📝 Descrição da História
+**Como** Scrum Master / Agilista,
+**Quero** uma ferramenta automatizada que analise os dados do quadro Jira do meu time,
+**Para que** eu possa identificar gargalos, riscos invisíveis e tendências de qualidade sem gastar horas compilando dados manualmente, garantindo uma atuação proativa sobre problemas de entrega.
+
+---
+
+## ✅ Critérios de Aceite (Definition of Done)
+
+### 1. Interface e Configuração
+- [x] O sistema deve oferecer uma interface gráfica (Web App) que permita selecionar o **usuário**, **senha/token**.
+- [x] O sistema deve permitir selecionar o **Projeto** e o **Time** a ser analisado.
+- [x] Deve ser possível definir o **período de análise** manualmente (Data Início / Fim).
+- [ ] As definições de status devem ser **configuráveis** via interface/arquivo, sem hardcoded (Atualmente Hardcoded em `analyzer.ts`).
+
+### 2. Módulos de Análise (Regras de Negócio)
+O sistema deve executar as seguintes análises automaticamente ao rodar o Health Check:
+
+*   **Módulo A - Fluxo (Flow)**: [x] IMPLEMENTADO
+    *   Contabilizar WIP (Trabalho em Progresso) segregado por fases: Pré-Execução, Execução, QA, Homologação e Produção.
+    *   Identificar automaticamente qual fase representa o **gargalo** atual.
+
+*   **Módulo B - Entrega de Valor**: [x] IMPLEMENTADO
+    *   Calcular o **APF Potencial** (Soma de pontos em HML/APF).
+    *   Calcular o **APF Ativado** (Pontos entregues dentro do periodo selecionado, campo `12318`).
+    *   *Alerta*: Dispara aviso se houver alto potencial represado sem ativação.
+
+*   **Módulo C - Qualidade**: [x] PARCIAL
+    *   Monitora bugs abertos atualmente.
+    *   *Pendente*: Comparativo avançado de "Novos vs Fechados" no período.
+
+*   **Módulo D & E - Riscos e Governança**: [ ] PENDENTE
+    *   Listar itens parados (Stalled) há x dias.
+    *   Identificar itens sem atualização recente.
+
+### 3. Relatório e Notificação
+- [x] O sistema deve exibir um **Log em Tempo Real** na interface gráfica.
+- [x] Deve classificar a saúde do time em um **Semáforo** (Verde/Amarelo/Vermelho).
+- [ ] Sugestões de ações automatizadas (Recomendação básica implementada).
+    
+---
+
+## 🛠️ Notas Técnicas (Implementation Plan)
+*   **Linguagem**: TypeScript / Next.js 14.
+*   **Estilização**: TailwindCSS (Design System corporativo).
+*   **Conexão**: Jira REST API (via `jira-api.ts`).
+*   **Lógica**: `src/lib/analyzer.ts` (Centraliza regras de negócio).
+*   **Config**: Atualmente os status estão definidos diretamente no código (`STATUS_DEFINITIONS`), pendente refatoração para configuração dinâmica.
